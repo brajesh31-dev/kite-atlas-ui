@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/kite-atlas-ui-trip-montage",
+  "version": "1.0.0",
+  "description": "Reorder a five-frame itinerary and preview the paper route.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./trip-montage.js"
+  },
+  "files": [
+    "trip-montage.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git",
+    "directory": "trip-montage"
+  }
+}
