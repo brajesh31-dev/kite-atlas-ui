@@ -1,0 +1,50 @@
+{
+  "name": "@brajesh31-dev/kite-atlas-ui",
+  "version": "1.0.0",
+  "description": "Ten original cut-paper travel-sketch instruments",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./kite-atlas-ui.js",
+    "./trip-montage": "./trip-montage/trip-montage.js",
+    "./packing-mass": "./packing-mass/packing-mass.js",
+    "./zone-offset": "./zone-offset/zone-offset.js",
+    "./map-scale": "./map-scale/map-scale.js",
+    "./waypoint-bearing": "./waypoint-bearing/waypoint-bearing.js",
+    "./seat-tally": "./seat-tally/seat-tally.js",
+    "./walking-estimate": "./walking-estimate/walking-estimate.js",
+    "./daylight-fit": "./daylight-fit/daylight-fit.js",
+    "./fare-compare": "./fare-compare/fare-compare.js",
+    "./note-queue": "./note-queue/note-queue.js"
+  },
+  "files": [
+    "kite-atlas-ui.js",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "trip-montage/trip-montage.js",
+    "packing-mass/packing-mass.js",
+    "zone-offset/zone-offset.js",
+    "map-scale/map-scale.js",
+    "waypoint-bearing/waypoint-bearing.js",
+    "seat-tally/seat-tally.js",
+    "walking-estimate/walking-estimate.js",
+    "daylight-fit/daylight-fit.js",
+    "fare-compare/fare-compare.js",
+    "note-queue/note-queue.js"
+  ],
+  "scripts": {
+    "test": "node --test tests/contracts.test.mjs",
+    "build": "node tools/build.mjs",
+    "test:packages": "node tools/verify-packages.mjs",
+    "test:browser": "node tools/browser-test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git"
+  }
+}
