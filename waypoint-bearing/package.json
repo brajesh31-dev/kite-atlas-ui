@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/kite-atlas-ui-waypoint-bearing",
+  "version": "1.0.0",
+  "description": "Find a clockwise grid bearing from signed east/north offsets. This is planar grid geometry, not a magnetic or navigation bearing.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./waypoint-bearing.js"
+  },
+  "files": [
+    "waypoint-bearing.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git",
+    "directory": "waypoint-bearing"
+  }
+}
