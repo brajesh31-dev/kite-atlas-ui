@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field note · Kite Atlas UI</title>
+<link rel="stylesheet" href="./field.css"><script type="module" src="./field.js"></script>
+</head><body><main>
+<header><a href="../../">Back to Kite Atlas</a><p class="flag">Kite Atlas / Itinerary Sheet 01</p>
+<h1>Travel field note</h1><p>Try a walking estimate and compare a fictional trip window with your own daylight entries. The two inputs remain independent; nothing is fetched or booked.</p></header>
+<div class="tools"><section aria-labelledby="pace"><h2 id="pace">1. Set a walking pace</h2><kite-atlas-walking-estimate></kite-atlas-walking-estimate></section>
+<section aria-labelledby="light"><h2 id="light">2. Sketch a daylight window</h2><kite-atlas-daylight-fit></kite-atlas-daylight-fit></section></div>
+<section aria-labelledby="record"><p class="flag">Most recent valid inputs</p><h2 id="record">3. Review the field note</h2>
+<output id="note" role="status" aria-live="polite" aria-atomic="true">Preparing the note…</output>
+<p>Use current local forecasts and your own judgment for actual travel. The sample is not a route, a guide to safe travel, or a source of live sunrise times.</p>
+<button id="restore" type="button">Restore sample</button><button id="print" type="button">Print note</button>
+</section></main></body></html>
