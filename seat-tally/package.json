@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/kite-atlas-ui-seat-tally",
+  "version": "1.0.0",
+  "description": "Reserve whole seat rows for a group, accounting for seats already held. A tally only, not a reservation or guarantee of adjoining seats.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./seat-tally.js"
+  },
+  "files": [
+    "seat-tally.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git",
+    "directory": "seat-tally"
+  }
+}
