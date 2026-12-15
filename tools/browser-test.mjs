@@ -48,16 +48,41 @@ try{
     await el.getByLabel('Frame',{exact:true}).selectOption('river');await el.getByLabel('Move to position').selectOption('0');
     await activate(el.getByRole('button',{name:'Save position'}));
     assert.deepEqual(await info(),['river','pier','tram','arch','tower']);
-    if(!mobile)await el.evaluate(e=>{window.steps=[];const v=e.shadowRoot.querySelector('.viewer'),f=e.shadowRoot.querySelector('.flap');new MutationObserver(()=>steps.push({pos:v.getAttribute('transform'),flap:f.getAttribute('transform'),o:+v.getAttribute('opacity')})).observe(v,{attributes:true});});
+    const scene=el.locator('svg'),selected=()=>el.evaluate(e=>e.selectedFrame);
+    if(!mobile)await el.evaluate(e=>{window.steps=[];const svg=e.shadowRoot.querySelector('svg'),v=svg.querySelector('.viewer'),f=svg.querySelector('.flap');new MutationObserver(()=>steps.push({phase:svg.dataset.phase,frame:svg.dataset.frame,pos:v.getAttribute('transform'),flap:f.getAttribute('transform'),o:+svg.querySelector('.strike').getAttribute('opacity'),light:+svg.querySelector('.fieldLight').getAttribute('opacity'),trail:svg.querySelector('.trace').getAttribute('d')})).observe(svg,{attributes:true,subtree:true});});
     await activate(play);
-    if(mobile){assert(await el.getByText('Preview complete. Saved order unchanged.').isVisible());assert(await el.getByRole('button',{name:'Stop preview'}).isDisabled());}
+    if(mobile){assert(await el.getByText('Preview complete. Saved order unchanged.').isVisible());assert(await el.getByRole('button',{name:'Stop preview'}).isDisabled());assert.equal(await scene.getAttribute('data-phase'),'reduced');}
     else{
-     await page.waitForFunction(()=>steps.some(s=>s.o>.7&&Number(s.pos?.split('(')[1]?.split(' ')[0])<365&&s.flap?.includes('skewX')&&parseFloat(s.flap.split('skewX(')[1])>3));
-     if(process.env.CAPTURE)await el.locator('svg').screenshot({path:process.env.CAPTURE});
+     await page.waitForFunction(()=>steps.some(s=>s.phase==='travel'&&s.flap?.includes('skewX')&&parseFloat(s.flap.split('skewX(')[1])>3));
      await page.keyboard.press('Escape');assert(await el.getByText('Preview canceled. Saved order unchanged.').isVisible());
-     await activate(play);await el.getByText('Preview complete. Saved order unchanged.').waitFor();
+     await activate(play);
+     if(process.env.ATLAS_PHASES){for(const phase of ['press','travel','impact','rest']){
+      await page.waitForFunction(p=>steps.at(-1)?.phase===p,phase,{timeout:3300});
+      await scene.screenshot({path:process.env.ATLAS_PHASES+'/'+phase+'.png'});
+     }}
+     await el.getByText('Preview complete. Saved order unchanged.').waitFor();
+     assert(await page.evaluate(()=>steps.some(s=>s.phase==='press'&&s.light<.8)&&steps.some(s=>s.phase==='impact'&&s.o>.65&&s.light>.9&&s.trail.includes('Q'))&&steps.some(s=>s.phase==='settle')));
     }
-    assert.deepEqual(await info(),['river','pier','tram','arch','tower']);assert(await page.evaluate(()=>events.length===1&&events[0].composed&&events[0].bubbles));
+    assert.deepEqual(await info(),['river','pier','tram','arch','tower']);assert(await page.evaluate(()=>events.length===1&&events[0].composed&&events[0].bubbles));assert.equal(await selected(),'pier');
+    const lock=el.getByRole('button',{name:'Lock viewfinder'});
+    await el.getByLabel('View frame').selectOption('tram');await activate(lock);await el.getByText('Viewfinder locked at Hill tram.').waitFor();assert.equal(await selected(),'tram');
+    await scene.scrollIntoViewIfNeeded();
+    await scene.evaluate(svg=>{window.pEvents=[];for(const n of ['pointerdown','pointerup','gotpointercapture','lostpointercapture','pointercancel','pointermove','dragstart'])svg.addEventListener(n,e=>pEvents.push([e.type,e.target.tagName,e.pointerId,e.buttons,svg.dataset.phase,svg.hasPointerCapture(e.pointerId)]));});
+    const point=async(x,y)=>scene.evaluate((svg,[a,b])=>{const p=new DOMPoint(a,b).matrixTransform(svg.getScreenCTM());return {x:p.x,y:p.y};},[x,y]);
+    const grip=async()=>{const box=await el.locator('.grab').boundingBox();return {x:box.x+box.width/2,y:box.y+box.height/2};};
+    const from=await grip(),to=await point(251,121);
+    if(mobile){
+     const session=await page.context().newCDPSession(page);await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[from]});
+     await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[to]});assert.equal(await selected(),'tram');
+     await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await session.detach();
+    }else{
+     const miss=await point(227,181);
+     await page.mouse.move(from.x,from.y);await page.mouse.down();await page.mouse.move(miss.x,miss.y,{steps:7});await page.mouse.up();
+     await el.getByText('No frame under the glass.',{exact:false}).waitFor();assert.equal(await selected(),'tram');
+     const again=await grip();await page.mouse.move(again.x,again.y);await page.mouse.down();assert.equal(await scene.getAttribute('data-phase'),'press');await page.mouse.move(to.x,to.y,{steps:7});assert.equal(await scene.getAttribute('data-phase'),'aim',JSON.stringify(await page.evaluate(()=>pEvents)));assert.equal(await selected(),'tram');await page.mouse.up();
+    }
+    await el.getByText('Viewfinder locked at Arcade roofs.').waitFor({timeout:3000});assert.equal(await selected(),'arch');
+    assert.deepEqual(await info(),['river','pier','tram','arch','tower']);
    }else if(slug==='note-queue'){
     const f=el.getByLabel('New prompt');if(mobile)await f.tap();await f.fill('<b>Bridges</b>');await activate(el.getByRole('button',{name:'Add prompt'}));
     assert(await el.getByText('<b>Bridges</b>',{exact:true}).isVisible());
