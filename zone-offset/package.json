@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/kite-atlas-ui-zone-offset",
+  "version": "1.0.0",
+  "description": "Convert one local clock time using signed UTC offsets in minutes. No automatic DST; enter offsets valid at the time and place.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./zone-offset.js"
+  },
+  "files": [
+    "zone-offset.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git",
+    "directory": "zone-offset"
+  }
+}
