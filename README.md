@@ -26,3 +26,9 @@ Open a cloth-bound travel folio with pressed paper, die-cut skyline and a blue-g
 Original code and artwork © 2026 Brajesh Kumar · MIT.
 
 ![Eight instrument renders captured from the standalone demos](docs/visuals/travel-instruments.png)
+
+## Hosted previews and installs
+
+[Open the direct gallery](https://brajesh31-dev.github.io/kite-atlas-ui/) · [Tagged downloads](https://github.com/brajesh31-dev/kite-atlas-ui/releases).
+
+Configure the `@brajesh31-dev` scope to `https://npm.pkg.github.com` and authenticate before installing the umbrella `@brajesh31-dev/kite-atlas-ui@1.0.0` or an independent instrument from the table. A tagged browser archive may be used as a static site, without registry credentials.
