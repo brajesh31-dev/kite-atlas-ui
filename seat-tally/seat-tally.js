@@ -1,0 +1,18 @@
+const labels=["Rows available", "Seats per row", "Seats already held", "Group size"],limits=[100, 100, 10000, 10000],lower=[0, 0, 0, 0];
+export function calculate(v){
+ if(!Array.isArray(v)||v.length!==labels.length||[...v].some((n,i)=>!Number.isInteger(n)||n<lower[i]||n>limits[i]))throw new RangeError('Use whole values within the shown input limits.');
+ const [rows,seats,held,group]=v;if(!seats)throw new RangeError('Seats per row must be positive.');
+ const total=rows*seats;if(held>total)throw new RangeError('Held seats cannot exceed seats available.');
+ const free=total-held,short=Math.max(0,group-free),needed=Math.ceil(group/seats);
+ return {total,free,short,needed,summary:free+' seats free · '+needed+' row equivalents · '+(short?short+' seats short':'group fits by count')};
+}
+function art(data,v){return Array.from({length:Math.min(9,v[0])},(_,i)=>'<g transform="translate('+(43+i*37)+' 42)"><rect x="0" y="0" width="18" height="28" rx="4" fill="'+(i<data.needed?(data.short?'#e58d9e':'#ffd595'):'#8778a9')+'"/><path d="M4 20h10" stroke="#4b335f"/></g>').join('');}
+const Base=globalThis.HTMLElement??class{};
+class Meter extends Base{
+ #r;#fields;#v=[8, 4, 5, 12];
+ constructor(){super();this.#r=this.attachShadow({mode:'open'});this.#r.innerHTML=`<style>:host{display:block;background:linear-gradient(143deg,#473568,#28223d);border:1px solid #937bad;border-radius:21px;padding:clamp(.8rem,3vw,1.6rem);color:#fff0d4;font:15px/1.5 system-ui}h2{margin:.2em 0;font:650 2rem Georgia}small{color:#ffd19f;letter-spacing:.17em}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.55em}label{display:grid;gap:.25em}input{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #a28bb4;border-radius:7px;background:#503f65;color:#fff3d9;padding:.4em;font:inherit}:focus-visible{outline:3px solid #ffe68a;outline-offset:2px}output{display:block;margin-top:.6em;color:#ffe1a8}svg{display:block;width:100%;max-height:140px;background:#2c2548;border:1px solid #7b679b;border-radius:10px;margin:.65em 0}.ink{animation:paper .38s cubic-bezier(.18,.78,.32,1);transform-origin:50% 50%}@keyframes paper{0%{opacity:.2;transform:translateX(-12px)}70%{opacity:1;transform:scale(1.025)}100%{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.ink{animation:none}}</style><small>CARRIAGE / BLOCKS</small><h2>Seat tally</h2><p>Reserve whole seat rows for a group, accounting for seats already held. A tally only, not a reservation or guarantee of adjoining seats.</p><svg viewBox="0 0 420 112" aria-hidden="true"><path d="M31 26h358v60H31Z" rx="9" fill="#463963" stroke="#bc9bc8"/><path d="M42 76h337M42 34h337" stroke="#a38ab8"/><g class="paint"></g></svg><div class="fields">${labels.map((n,i)=>`<label>${n}<input type="number" min="${lower[i]}" max="${limits[i]}" step="1" required></label>`).join('')}</div><output aria-live="polite"></output>`;
+ this.#fields=[...this.#r.querySelectorAll('input')];this.value=this.#v;this.#r.addEventListener('input',()=>{try{this.value=this.#fields.map(f=>f.valueAsNumber);}catch(e){this.#r.querySelector('output').textContent=e.message;return;}this.dispatchEvent(new CustomEvent('kite-atlas-change',{detail:this.value,bubbles:true,composed:true}));});}
+ get value(){return {inputs:[...this.#v],...calculate(this.#v)};}
+ set value(v){const data=calculate(v);this.#v=[...v];this.#fields.forEach((f,i)=>{if(f.valueAsNumber!==v[i])f.value=v[i];});this.#r.querySelector('.paint').innerHTML='<g class="ink">'+art(data,v)+'</g>';this.#r.querySelector('output').textContent=data.summary;}
+}
+if(globalThis.customElements&&!customElements.get('kite-atlas-seat-tally'))customElements.define('kite-atlas-seat-tally',Meter);
