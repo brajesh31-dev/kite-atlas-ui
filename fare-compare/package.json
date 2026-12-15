@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/kite-atlas-ui-fare-compare",
+  "version": "1.0.0",
+  "description": "Compare an entered flat pass with an entered per-ride fare in cents. Assumes each ride costs the same and the pass covers exactly these rides.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./fare-compare.js"
+  },
+  "files": [
+    "fare-compare.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git",
+    "directory": "fare-compare"
+  }
+}
