@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/kite-atlas-ui-walking-estimate",
+  "version": "1.0.0",
+  "description": "Convert metres and an entered metres-per-minute pace to walking minutes, then add planned pause minutes. No terrain or mobility assumptions.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./walking-estimate.js"
+  },
+  "files": [
+    "walking-estimate.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git",
+    "directory": "walking-estimate"
+  }
+}
