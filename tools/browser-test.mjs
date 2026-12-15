@@ -109,6 +109,18 @@ try{
     if(!mobile&&process.env.ATLAS_ART)await el.locator('svg').screenshot({path:process.env.ATLAS_ART+'/'+slug+'.png'});
    }
   }
+  await page.goto(origin+'/examples/travel-card/');
+  const field=page.locator('#note'),pause=page.locator('kite-atlas-walking-estimate').getByLabel('Pause minutes');
+  assert.match(await field.textContent(),/32\.0 min total.*150 min in daylight, 90 min outside/);
+  await pause.fill('12');
+  assert.match(await field.textContent(),/36\.0 min total.*150 min in daylight, 90 min outside/);
+  await pause.fill('-1');
+  assert.match(await field.textContent(),/36\.0 min total.*150 min in daylight, 90 min outside/);
+  await page.evaluate(()=>{window.travelEvents=0;document.addEventListener('kite-atlas-change',()=>window.travelEvents++)});
+  await page.getByRole('button',{name:'Restore sample'}).click();
+  assert.match(await field.textContent(),/32\.0 min total.*150 min in daylight, 90 min outside/);
+  assert.equal(await page.evaluate(()=>window.travelEvents),0);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(faults,[]);await page.close();console.log(mobile?'390px touch + reduced motion: PASS':'1024px keyboard + paper flap and Escape: PASS');
  }
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
