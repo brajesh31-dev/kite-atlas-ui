@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/kite-atlas-ui-daylight-fit",
+  "version": "1.0.0",
+  "description": "Compare a same-day trip with a user-entered light window. Midnight-spanning schedules are not accepted here; enter only a same-day sketch.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./daylight-fit.js"
+  },
+  "files": [
+    "daylight-fit.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git",
+    "directory": "daylight-fit"
+  }
+}
