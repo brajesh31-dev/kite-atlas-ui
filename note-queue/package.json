@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/kite-atlas-ui-note-queue",
+  "version": "1.0.0",
+  "description": "Keep local sketch prompts, complete them and filter the queue.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./note-queue.js"
+  },
+  "files": [
+    "note-queue.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git",
+    "directory": "note-queue"
+  }
+}
