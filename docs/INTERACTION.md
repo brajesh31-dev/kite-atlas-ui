@@ -1,6 +1,6 @@
 # Interaction API
 
-Trip Montage `value` contains all five unique IDs: pier, tram, arch, tower, river. Reorder with native selects and Save position. Preview/Stop never change the order.
+Trip Montage `value` contains all five unique IDs: pier, tram, arch, tower, river. Reorder with native selects and Save position. Preview/Stop never change the order. Drag the glass close to a numbered frame and release to seat it, or choose View frame then Lock viewfinder. Missing every seat returns the glass to its prior lock. `selectedFrame` is independent of itinerary order. Successful lock emits composed, bubbling `kite-atlas-view` with the selected frame ID in detail.frame. Escape or capture loss discards an unfinished move.
 
 Note Queue value is up to eight {text,done} records. Filtering is transient.
 
