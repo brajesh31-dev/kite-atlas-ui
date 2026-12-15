@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {reorder} from '../trip-montage/trip-montage.js';
+import {calculate as pack} from '../packing-mass/packing-mass.js';
+import {calculate as zone} from '../zone-offset/zone-offset.js';
+import {calculate as scale} from '../map-scale/map-scale.js';
+import {calculate as bearing} from '../waypoint-bearing/waypoint-bearing.js';
+import {calculate as seat} from '../seat-tally/seat-tally.js';
+import {calculate as walk} from '../walking-estimate/walking-estimate.js';
+import {calculate as daylight} from '../daylight-fit/daylight-fit.js';
+import {calculate as fare} from '../fare-compare/fare-compare.js';
+test('montage order reuses all five unique IDs immutably',()=>{const v=['pier','tram','arch','tower','river'];assert.deepEqual(reorder(v,4,0),['river','pier','tram','arch','tower']);assert.equal(v[4],'river');assert.throws(()=>reorder(['pier','tram','arch','tower','pier'],0,1),RangeError);});
+test('mass counts identical contents plus shell',()=>{assert.equal(pack([600,4,300,2200]).remaining,400);assert.equal(pack([600,6,300,2200]).remaining,-200);});
+test('explicit signed time offsets preserve minute and day across midnight',()=>{assert.deepEqual([zone([23,40,330,540]).minute,zone([23,40,330,540]).day],['03:10',1]);assert.deepEqual([zone([0,5,60,-120]).minute,zone([0,5,60,-120]).day],['21:05',-1]);assert.equal(zone([1,0,840,-840]).day,-2);});
+test('map scale converts millimetres to ground metres',()=>{assert.equal(scale([38,25000]).metres,950);assert.throws(()=>scale([38,0]),RangeError);});
+test('signed planar bearings cover all quadrants and undefined zero',()=>{assert.equal(bearing([0,-10]).heading,180);assert.equal(bearing([-10,0]).heading,270);assert.equal(bearing([0,0]).heading,null);assert.equal(bearing([3,4]).magnitude,5);});
+test('seats include existing holds and shortages, not guaranteed adjacency',()=>{assert.equal(seat([8,4,5,28]).short,1);assert.equal(seat([8,4,5,12]).needed,3);assert.throws(()=>seat([8,4,33,2]),RangeError);});
+test('walking keeps moving vs pause time separate',()=>{assert.equal(walk([1800,75,8]).total,32);assert.throws(()=>walk([100,0,1]),RangeError);});
+test('light window intersection at boundaries',()=>{assert.deepEqual([daylight([420,1110,960,1200]).light,daylight([420,1110,960,1200]).outside],[150,90]);assert.equal(daylight([900,1000,1000,1100]).light,0);assert.throws(()=>daylight([1000,900,960,1200]),RangeError);});
+test('fare break-even and free-ride edge',()=>{assert.equal(fare([5,320,1400]).breakEven,5);assert.equal(fare([5,0,1400]).breakEven,null);assert.equal(fare([5,320,1600]).delta,0);});
+import {checkNotes} from '../note-queue/note-queue.js';
+test('note queue rejects sparse, blank, long and overfull states',()=>{
+ const v=[{text:'Sketch bridge',done:false}];assert.deepEqual(checkNotes(v),v);assert.notEqual(checkNotes(v)[0],v[0]);
+ for(const bad of [Array(1),[{text:' ',done:false}],[{text:'x'.repeat(81),done:false}],Array.from({length:9},()=>v[0])])assert.throws(()=>checkNotes(bad),RangeError);
+});
