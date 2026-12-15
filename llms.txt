@@ -2,3 +2,7 @@
 
 - [README](README.md)
 - [Interaction API](docs/INTERACTION.md)
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Walking and daylight assumptions](docs/TRIP-MATH.md)
+- [Travel field note](examples/travel-card/index.html)
