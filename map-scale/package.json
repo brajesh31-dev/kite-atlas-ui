@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/kite-atlas-ui-map-scale",
+  "version": "1.0.0",
+  "description": "Convert a measured line in millimetres at a 1:N printed map scale to ground metres. A curved route needs measurements along its bends.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "exports": {
+    ".": "./map-scale.js"
+  },
+  "files": [
+    "map-scale.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git",
+    "directory": "map-scale"
+  }
+}
