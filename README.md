@@ -1,2 +1,26 @@
-# kite-atlas-ui
-Ten travel instruments centered on a tactile etched atlas and a movable glass viewfinder.
+# Kite Atlas UI
+
+A cut-paper travel notebook with saturated sky, curved ink route and five hinged sketch plates. Nine independent instruments handle distinct trip sketching tasks.
+
+![A travel sketch plate gliding above its numbered route](docs/visuals/montage-study.png)
+
+| Tool | Demo | Package candidate |
+| --- | --- | --- |
+| Trip montage | [Open](./trip-montage/index.html) | `@brajesh31-dev/kite-atlas-ui-trip-montage` |
+| Packing mass | [Open](./packing-mass/index.html) | `@brajesh31-dev/kite-atlas-ui-packing-mass` |
+| Zone offset | [Open](./zone-offset/index.html) | `@brajesh31-dev/kite-atlas-ui-zone-offset` |
+| Map scale | [Open](./map-scale/index.html) | `@brajesh31-dev/kite-atlas-ui-map-scale` |
+| Waypoint bearing | [Open](./waypoint-bearing/index.html) | `@brajesh31-dev/kite-atlas-ui-waypoint-bearing` |
+| Seat tally | [Open](./seat-tally/index.html) | `@brajesh31-dev/kite-atlas-ui-seat-tally` |
+| Walking estimate | [Open](./walking-estimate/index.html) | `@brajesh31-dev/kite-atlas-ui-walking-estimate` |
+| Daylight fit | [Open](./daylight-fit/index.html) | `@brajesh31-dev/kite-atlas-ui-daylight-fit` |
+| Fare compare | [Open](./fare-compare/index.html) | `@brajesh31-dev/kite-atlas-ui-fare-compare` |
+| Note queue | [Open](./note-queue/index.html) | `@brajesh31-dev/kite-atlas-ui-note-queue` |
+
+`npm ci && npm run build`; serve `dist/` over HTTP. Use only the module you need. No runtime dependencies; packages are local candidates.
+
+[Interaction API](docs/INTERACTION.md) · [Accessibility](ACCESSIBILITY.md) · [Architecture](docs/ARCHITECTURE.md) · [Verification](docs/VERIFICATION.md)
+
+Original code and artwork © 2026 Brajesh Kumar · MIT.
+
+![Eight instrument renders captured from the standalone demos](docs/visuals/travel-instruments.png)
