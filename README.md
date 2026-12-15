@@ -1,8 +1,10 @@
 # Kite Atlas UI
 
-A cut-paper travel notebook with saturated sky, curved ink route and five hinged sketch plates. Nine independent instruments handle distinct trip sketching tasks.
+Open a cloth-bound travel folio with pressed paper, die-cut skyline and a blue-glass viewfinder. Drag the viewfinder onto a numbered frame or lock it with the native menu. The glass reveals streets under its lens and a settled trail remains behind it. Nine independent instruments handle distinct trip sketching tasks.
 
-![A travel sketch plate gliding above its numbered route](docs/visuals/montage-study.png)
+![The blue-glass viewfinder crossing the layered skyline](docs/visuals/folio-relief.png)
+
+[Browser-captured press, travel, contact and settled frames](docs/visuals/folio-phases.png).
 
 | Tool | Demo | Package candidate |
 | --- | --- | --- |
