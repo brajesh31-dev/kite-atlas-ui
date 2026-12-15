@@ -17,5 +17,8 @@
     "type": "git",
     "url": "git+https://github.com/brajesh31-dev/kite-atlas-ui.git",
     "directory": "daylight-fit"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }
