@@ -4,7 +4,7 @@ await rm('dist',{recursive:true,force:true});
 await mkdir('dist');
 for(const file of ['index.html','atlas.css','kite-atlas-ui.js','LICENSE','llm.txt','llms.txt','ACCESSIBILITY.md','README.md','SECURITY.md','CHANGELOG.md','CONTRIBUTING.md','RELEASE.md','NOTICE'])await copyFile(file,'dist/'+file);
 await mkdir('dist/docs/visuals',{recursive:true});
-for(const file of ['ARCHITECTURE.md','INTERACTION.md','VERIFICATION.md','visuals/montage-study.png','visuals/travel-instruments.png'])await copyFile('docs/'+file,'dist/docs/'+file);
+for(const file of ['ARCHITECTURE.md','INTERACTION.md','VERIFICATION.md','visuals/montage-study.png','visuals/folio-relief.png','visuals/folio-phases.png','visuals/travel-instruments.png'])await copyFile('docs/'+file,'dist/docs/'+file);
 await writeFile('dist/.nojekyll','');
 const sha=process.env.GITHUB_SHA??null;
 if(sha!==null && !/^[0-9a-f]{40}$/.test(sha))throw new Error('Invalid GITHUB_SHA');
